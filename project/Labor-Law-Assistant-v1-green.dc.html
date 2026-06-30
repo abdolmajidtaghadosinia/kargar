@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Vazirmatn',system-ui,sans-serif;background:#eef2ee;color:#1d2b24;-webkit-font-smoothing:antialiased}
+  @keyframes om-fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes om-dot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#cdd8d0;border-radius:6px;border:2px solid #f6f9f6}
+</style>
+</helmet>
+<div dir="rtl" style="min-height:100vh">
+
+  <header style="position:sticky;top:0;z-index:30;background:rgba(243,247,243,.88);backdrop-filter:blur(12px);border-bottom:1px solid #e2eae5">
+    <div style="max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="position:relative;width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,#1d8a5c,#0f5e3c);box-shadow:0 4px 12px rgba(21,120,79,.3)" style-after="content:'';position:absolute;width:9px;height:17px;border-right:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(45deg);top:11px;left:17px"></div>
+        <div>
+          <div style="font-weight:800;font-size:16px;letter-spacing:-.2px">خانهٔ کارگر</div>
+          <div style="font-size:12px;color:#5f6f67;margin-top:1px">دستیار هوشمند حقوق کار</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <sc-if value="{{ notHome }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ back }}" style="background:#fff;border:1px solid #d6e0da;border-radius:10px;padding:8px 15px;font-family:inherit;font-size:13.5px;font-weight:600;color:#33433b;cursor:pointer" style-hover="border-color:#15784f;color:#0f5e3c">→ بازگشت</button>
+        </sc-if>
+        <span style="background:#fdf3e6;color:#b5731c;border:1px solid #f1ddc0;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700">نسخهٔ دمو</span>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div style="max-width:1180px;margin:0 auto;padding:38px 24px 60px">
+      <div style="position:relative;overflow:hidden;background:linear-gradient(150deg,#0f5e3c,#197a4f 60%,#1d8a5c);border-radius:26px;padding:46px 44px;color:#fff;box-shadow:0 18px 44px rgba(15,94,60,.28)">
+        <div style="position:absolute;top:-60px;left:-40px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.06)"></div>
+        <div style="position:absolute;bottom:-90px;left:140px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.05)"></div>
+        <div style="position:relative;max-width:640px">
+          <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;margin-bottom:18px">حقوقی کنارت، ۲۴ ساعتهٔ شبانه‌روز</div>
+          <h1 style="margin:0 0 14px;font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.5px">تنها نیستی؛ حقت رو می‌گیریم.</h1>
+          <p style="margin:0;font-size:17px;line-height:2;color:rgba(255,255,255,.9);max-width:560px">با چند سؤال ساده و خودمونی، دستیار هوشمند خانهٔ کارگر مطالباتت رو محاسبه می‌کنه و یک <strong style="color:#fff">دادخواست رسمی ادارهٔ کار</strong> برات آماده می‌کنه — رایگان، محرمانه و بر پایهٔ قانون کار ایران.</p>
+        </div>
+      </div>
+
+      <div style="margin:38px 0 16px;display:flex;align-items:baseline;gap:10px">
+        <h2 style="margin:0;font-size:22px;font-weight:800">مشکلت چیه؟</h2>
+        <span style="font-size:14px;color:#5f6f67">یکی رو انتخاب کن تا شروع کنیم</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+        <div onClick="{{ startMotalebat }}" style="position:relative;text-align:right;background:#fff;border:1.5px solid #bfe0cd;border-radius:18px;padding:22px;cursor:pointer;box-shadow:0 1px 3px rgba(20,60,40,.05);transition:all .18s;display:flex;flex-direction:column;gap:9px" style-hover="border-color:#15784f;box-shadow:0 12px 30px rgba(21,120,79,.14);transform:translateY(-3px)">
+          <div style="display:flex;justify-content:space-between;align-items:center"><span style="background:#15784f;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px">پرکاربردترین</span></div>
+          <div style="font-size:18.5px;font-weight:800;margin-top:2px">تسویه نشدم / طلب دارم</div>
+          <div style="font-size:14px;color:#5f6f67;line-height:1.9">سنوات، عیدی، مانده مرخصی، اضافه‌کاری و حقوق معوقه — تنظیم دادخواست ادارهٔ کار</div>
+          <div style="margin-top:6px;color:#0f5e3c;font-weight:700;font-size:14px">شروع می‌کنیم ←</div>
+        </div>
+
+        <div onClick="{{ startBikari }}" style="text-align:right;background:#fff;border:1.5px solid #e2eae5;border-radius:18px;padding:22px;cursor:pointer;box-shadow:0 1px 3px rgba(20,60,40,.05);transition:all .18s;display:flex;flex-direction:column;gap:9px" style-hover="border-color:#15784f;box-shadow:0 12px 30px rgba(21,120,79,.12);transform:translateY(-3px)">
+          <div style="font-size:18.5px;font-weight:800">اخراج شدم</div>
+          <div style="font-size:14px;color:#5f6f67;line-height:1.9">بیمهٔ بیکاری، اعتراض به اخراج و بازگشت به کار</div>
+          <div style="margin-top:6px;color:#0f5e3c;font-weight:700;font-size:14px">شروع می‌کنیم ←</div>
+        </div>
+
+        <div onClick="{{ startTamin }}" style="text-align:right;background:#fff;border:1.5px solid #e2eae5;border-radius:18px;padding:22px;cursor:pointer;box-shadow:0 1px 3px rgba(20,60,40,.05);transition:all .18s;display:flex;flex-direction:column;gap:9px" style-hover="border-color:#15784f;box-shadow:0 12px 30px rgba(21,120,79,.12);transform:translateY(-3px)">
+          <div style="font-size:18.5px;font-weight:800">مشکل بیمه و تأمین اجتماعی</div>
+          <div style="font-size:14px;color:#5f6f67;line-height:1.9">سابقهٔ بیمه، شکایت و اعتراض به تأمین اجتماعی</div>
+          <div style="margin-top:6px;color:#0f5e3c;font-weight:700;font-size:14px">شروع می‌کنیم ←</div>
+        </div>
+
+        <div onClick="{{ startMoshavere }}" style="text-align:right;background:#fff;border:1.5px solid #e2eae5;border-radius:18px;padding:22px;cursor:pointer;box-shadow:0 1px 3px rgba(20,60,40,.05);transition:all .18s;display:flex;flex-direction:column;gap:9px" style-hover="border-color:#15784f;box-shadow:0 12px 30px rgba(21,120,79,.12);transform:translateY(-3px)">
+          <div style="font-size:18.5px;font-weight:800">یه سؤال حقوقی دارم</div>
+          <div style="font-size:14px;color:#5f6f67;line-height:1.9">مشاورهٔ سریع و قابل‌فهم دربارهٔ حق و حقوقت</div>
+          <div style="margin-top:6px;color:#0f5e3c;font-weight:700;font-size:14px">شروع می‌کنیم ←</div>
+        </div>
+      </div>
+
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;color:#5f6f67;font-size:13.5px;font-weight:500">
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#15784f;display:block"></span>کاملاً رایگان</span>
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#15784f;display:block"></span>محرمانه و امن</span>
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#15784f;display:block"></span>مطابق قانون کار ایران</span>
+        <span style="display:flex;align-items:center;gap:7px"><span style="width:7px;height:7px;border-radius:50%;background:#15784f;display:block"></span>پاسخ‌گویی شبانه‌روزی</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isChat }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:1180px;margin:0 auto;padding:26px 24px 46px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start">
+
+      <div style="background:#fff;border:1px solid #e2eae5;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:76vh;min-height:540px;box-shadow:0 2px 8px rgba(20,60,40,.06)">
+        <div style="padding:14px 18px;border-bottom:1px solid #eef2ee;display:flex;align-items:center;gap:11px;background:#fbfdfb">
+          <div style="position:relative;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#1d8a5c,#0f5e3c);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px">خ</div>
+          <div style="flex:1">
+            <div style="font-weight:700;font-size:15px">دستیار حقوقی خانهٔ کارگر</div>
+            <div style="font-size:12px;color:#15784f;display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;border-radius:50%;background:#22a866;display:block"></span>آنلاین و آمادهٔ کمک</div>
+          </div>
+        </div>
+
+        <div ref="{{ scrollRef }}" style="flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:14px;background:#f6f9f6">
+          <sc-for list="{{ msgViews }}" as="m" hint-placeholder-count="2">
+            <div style="{{ m.rowStyle }}">
+              <sc-if value="{{ m.isAssistant }}" hint-placeholder-val="{{ true }}">
+                <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#1d8a5c,#0f5e3c);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700">خ</div>
+              </sc-if>
+              <div style="{{ m.bubbleStyle }}">{{ m.text }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px;align-items:flex-end">
+              <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#1d8a5c,#0f5e3c);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:700">خ</div>
+              <div style="background:#fff;border:1px solid #e2eae5;border-radius:4px 16px 16px 16px;padding:14px 16px;display:flex;gap:5px">
+                <span style="width:7px;height:7px;border-radius:50%;background:#9bb3a6;display:block;animation:om-dot 1s infinite"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:#9bb3a6;display:block;animation:om-dot 1s infinite .15s"></span>
+                <span style="width:7px;height:7px;border-radius:50%;background:#9bb3a6;display:block;animation:om-dot 1s infinite .3s"></span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="border-top:1px solid #eef2ee;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:10px">
+          <sc-if value="{{ isText }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px;align-items:center">
+              <input ref="{{ inputRef }}" type="text" placeholder="{{ inputPh }}" onKeyDown="{{ onKey }}" style="flex:1;border:1.5px solid #d6e0da;border-radius:12px;padding:13px 15px;font-family:inherit;font-size:15px;outline:none;background:#fbfdfb" style-focus="border-color:#15784f;background:#fff" />
+              <button onClick="{{ submitText }}" style="background:#15784f;color:#fff;border:none;border-radius:12px;padding:13px 24px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#0f5e3c">ارسال</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isChips }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:9px">
+              <sc-for list="{{ chipViews }}" as="c" hint-placeholder-count="3">
+                <button onClick="{{ c.onClick }}" style="padding:11px 18px;border-radius:999px;border:1.5px solid #d6e0da;background:#fff;color:#23332b;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .15s" style-hover="border-color:#15784f;background:#eef6f0;color:#0f5e3c">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ isMulti }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;flex-wrap:wrap;gap:9px">
+                <sc-for list="{{ multiViews }}" as="c" hint-placeholder-count="3">
+                  <button onClick="{{ c.onClick }}" style="{{ c.style }}">{{ c.label }}</button>
+                </sc-for>
+              </div>
+              <button onClick="{{ submitMulti }}" style="align-self:flex-start;background:#15784f;color:#fff;border:none;border-radius:12px;padding:11px 28px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer" style-hover="background:#0f5e3c">ادامه ←</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ toResult }}" style="width:100%;background:#15784f;color:#fff;border:none;border-radius:13px;padding:16px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(21,120,79,.25)" style-hover="background:#0f5e3c">مشاهده و دانلود دادخواست ←</button>
+          </sc-if>
+          <sc-if value="{{ showQuickFill }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ fillDemo }}" style="align-self:center;background:none;border:none;color:#8a988f;font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline">پر کردن سریع با دادهٔ نمونه (برای نمایش)</button>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;position:sticky;top:84px">
+        <div style="background:#fff;border:1px solid #e2eae5;border-radius:16px;padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:11px">
+            <span style="font-weight:700;font-size:14.5px">پیشرفت پرونده</span>
+            <span style="font-size:13px;color:#5f6f67">سؤال {{ answeredFa }} از {{ totalFa }}</span>
+          </div>
+          <div style="height:9px;background:#eef2ee;border-radius:999px;overflow:hidden">
+            <div style="{{ pctFillStyle }}"></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e2eae5;border-radius:16px;padding:18px">
+          <div style="font-weight:700;font-size:15px;margin-bottom:13px">پروندهٔ شما</div>
+          <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="2">
+                <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;border-bottom:1px dashed #eef2ee;padding-bottom:10px">
+                  <span style="color:#8a988f;flex:none">{{ r.k }}</span>
+                  <span style="font-weight:600;text-align:left">{{ r.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noRows }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:13.5px;color:#8a988f;line-height:1.9">همین‌طور که جواب می‌دی، اطلاعات پرونده‌ات اینجا جمع می‌شه.</div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ showEstimate }}" hint-placeholder-val="{{ true }}">
+          <sc-if value="{{ hasPreview }}" hint-placeholder-val="{{ false }}">
+            <div style="background:linear-gradient(160deg,#0f5e3c,#15784f);border-radius:16px;padding:18px;color:#fff;box-shadow:0 10px 26px rgba(15,94,60,.22)">
+              <div style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:4px">برآورد اولیهٔ مطالبات</div>
+              <div style="font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:13px">{{ previewTotalFa }}</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <sc-for list="{{ previewItems }}" as="p" hint-placeholder-count="2">
+                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;color:rgba(255,255,255,.92)">
+                    <span>{{ p.t }}</span><span style="font-weight:600">{{ p.amtfa }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="margin-top:12px;font-size:11.5px;color:rgba(255,255,255,.7);line-height:1.8">برآورد تقریبی است؛ مبلغ نهایی در سند محاسبه می‌شود.</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ noPreview }}" hint-placeholder-val="{{ true }}">
+            <div style="background:#fff;border:1px dashed #cfddd4;border-radius:16px;padding:18px;font-size:13.5px;color:#8a988f;line-height:1.95">بعد از چند سؤال، برآورد مطالباتت همین‌جا به‌صورت زنده محاسبه و نمایش داده می‌شه.</div>
+          </sc-if>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:1180px;margin:0 auto;padding:26px 24px 60px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:25px;font-weight:800">دادخواست شما آماده است</h1>
+          <p style="margin:0;font-size:14.5px;color:#5f6f67">بازبینی کن، در صورت نیاز ویرایش کن و فایل رسمی رو بگیر.</p>
+        </div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap">
+          <button onClick="{{ toEdit }}" style="background:#fff;border:1px solid #d6e0da;border-radius:11px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:600;color:#33433b;cursor:pointer" style-hover="border-color:#15784f;color:#0f5e3c">ویرایش پاسخ‌ها</button>
+          <button onClick="{{ sendExpert }}" style="background:#fff;border:1px solid #d6e0da;border-radius:11px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:600;color:#33433b;cursor:pointer" style-hover="border-color:#15784f;color:#0f5e3c">ارسال به کارشناس</button>
+          <button onClick="{{ printDoc }}" style="background:#fff;border:1px solid #d6e0da;border-radius:11px;padding:11px 16px;font-family:inherit;font-size:14px;font-weight:600;color:#33433b;cursor:pointer" style-hover="border-color:#15784f;color:#0f5e3c">چاپ</button>
+          <button onClick="{{ download }}" style="background:#15784f;border:none;border-radius:11px;padding:11px 20px;font-family:inherit;font-size:14px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(21,120,79,.22)" style-hover="background:#0f5e3c">دانلود PDF</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start">
+        <div style="background:#fff;border:1px solid #e2eae5;border-radius:10px;box-shadow:0 6px 28px rgba(20,60,40,.08);padding:50px 54px;line-height:2.05;font-size:15px;color:#1d2b24">
+          <div style="text-align:center;font-size:13px;color:#5f6f67;margin-bottom:18px">بسمه تعالی</div>
+          <div style="text-align:center;font-weight:800;font-size:19px;line-height:1.6;margin-bottom:6px">دادخواست به هیأت تشخیص<br>ادارهٔ تعاون، کار و رفاه اجتماعی</div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#8a988f;border-bottom:2px solid #1d2b24;padding-bottom:14px;margin-bottom:18px">
+            <span>تاریخ تنظیم: ۱۴۰۵/۰۳/۳۱</span>
+            <span>شمارهٔ پرونده: (پس از ثبت تخصیص می‌یابد)</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:20px;font-size:14.5px">
+            <div><strong style="display:inline-block;min-width:130px;color:#0f5e3c">خواهان (شاکی):</strong> {{ docName }} — کارگر</div>
+            <div><strong style="display:inline-block;min-width:130px;color:#0f5e3c">خوانده (طرف شکایت):</strong> {{ docEmployer }} — کارفرما</div>
+            <div><strong style="display:inline-block;min-width:130px;color:#0f5e3c">موضوع:</strong> مطالبهٔ {{ claimsList }}</div>
+          </div>
+
+          <div style="font-weight:800;font-size:15.5px;margin-bottom:8px;color:#0f5e3c">شرح دادخواست</div>
+          <p style="margin:0 0 16px;text-align:justify">ریاست محترم ادارهٔ تعاون، کار و رفاه اجتماعی؛ احتراماً اینجانب <strong>{{ docName }}</strong> به مدت حدود <strong>{{ docYears }} سال</strong> در واحد «{{ docEmployer }}» با قرارداد {{ docContract }} مشغول به کار بوده‌ام و آخرین مزد ماهانهٔ اینجانب مبلغ <strong>{{ docSalaryFa }}</strong> بوده است. متأسفانه کارفرما تا کنون از پرداخت حقوق و مزایای قانونی ذیل خودداری نموده است. لذا مستند به مواد قانون کار، رسیدگی و صدور رأی مبنی بر محکومیت خوانده به پرداخت مطالبات زیر مورد استدعاست.</p>
+
+          <div style="font-weight:800;font-size:15.5px;margin:22px 0 10px;color:#0f5e3c">جدول مطالبات</div>
+          <div style="border:1px solid #e2eae5;border-radius:8px;overflow:hidden">
+            <sc-for list="{{ docItems }}" as="it" hint-placeholder-count="2">
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:13px 16px;border-bottom:1px solid #eef2ee">
+                <div>
+                  <div style="font-weight:700;font-size:14.5px">{{ it.t }}</div>
+                  <div style="font-size:12.5px;color:#8a988f;margin-top:2px">{{ it.sub }}</div>
+                </div>
+                <div style="font-weight:700;font-size:14.5px;white-space:nowrap;align-self:center">{{ it.amtfa }}</div>
+              </div>
+            </sc-for>
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:15px 16px;background:#eef6f0">
+              <div style="font-weight:800;font-size:15px;color:#0f5e3c">جمع کل مطالبات</div>
+              <div style="font-weight:800;font-size:16px;color:#0f5e3c;white-space:nowrap">{{ docTotalFa }}</div>
+            </div>
+          </div>
+
+          <div style="font-weight:800;font-size:15.5px;margin:22px 0 10px;color:#0f5e3c">مستندات قانونی</div>
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <sc-for list="{{ articles }}" as="a" hint-placeholder-count="2">
+              <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px">
+                <span style="color:#15784f;font-weight:800;flex:none">•</span><span>{{ a }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="font-weight:800;font-size:15.5px;margin:22px 0 8px;color:#0f5e3c">خواستهٔ نهایی</div>
+          <p style="margin:0 0 28px;text-align:justify">با عنایت به مراتب فوق، صدور حکم به محکومیت خوانده به پرداخت مجموع مبلغ <strong>{{ docTotalFa }}</strong> به انضمام خسارات و حقوق قانونی متعلقه، از آن مرجع محترم مورد استدعاست.</p>
+
+          <div style="display:flex;justify-content:space-between;margin-top:34px;font-size:14px">
+            <div>امضای خواهان: <strong>{{ docName }}</strong></div>
+            <div style="color:#8a988f">تاریخ و امضا: ......................</div>
+          </div>
+        </div>
+
+        <div style="position:sticky;top:84px;display:flex;flex-direction:column;gap:14px">
+          <div style="background:#fdf3e6;border:1px solid #f1ddc0;border-radius:14px;padding:16px">
+            <div style="font-weight:800;font-size:14.5px;color:#b5731c;margin-bottom:7px">نکتهٔ مهم دربارهٔ مهلت</div>
+            <div style="font-size:13px;color:#8a6a33;line-height:1.95">هرچه زودتر دادخواست رو ثبت کنی، حقت بهتر حفظ می‌شه. پروندهٔ مطالبات در هیأت تشخیص ادارهٔ کار رسیدگی می‌شود.</div>
+          </div>
+          <div style="background:#fff;border:1px solid #e2eae5;border-radius:14px;padding:16px">
+            <div style="font-weight:800;font-size:14.5px;margin-bottom:10px">مدارک پیشنهادی برای پیوست</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:8px;font-size:13px;color:#33433b"><span style="color:#15784f;font-weight:800">✓</span>قرارداد کار یا مدرک رابطهٔ کاری</div>
+              <div style="display:flex;gap:8px;font-size:13px;color:#33433b"><span style="color:#15784f;font-weight:800">✓</span>فیش حقوقی یا سابقهٔ بیمه</div>
+              <div style="display:flex;gap:8px;font-size:13px;color:#33433b"><span style="color:#15784f;font-weight:800">✓</span>هرگونه مکاتبه، پیامک یا شاهد</div>
+            </div>
+          </div>
+          <div style="background:#f6f9f6;border:1px dashed #cfddd4;border-radius:14px;padding:15px;font-size:12px;color:#8a988f;line-height:1.9">این پیش‌نویس به‌صورت خودکار توسط دستیار تهیه شده و جایگزین مشاورهٔ حقوقی نیست. پیش از ثبت، با کارشناس خانهٔ کارگر بررسی کن.</div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#16241d;color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:60;animation:om-fade .25s ease">{{ toast }}</div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:880},&quot;showEstimatePanel&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;نمایش&quot;,&quot;label&quot;:&quot;نمایش پنل برآورد زنده&quot;},&quot;quickFill&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;نمایش&quot;,&quot;label&quot;:&quot;دکمهٔ تکمیل سریع (نمایش دمو)&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.inputRef = React.createRef();
+    this.scrollRef = React.createRef();
+  }
+  state = {
+    screen:'home', issue:'', messages:[], step:0,
+    data:{ claims:[], docs:[] }, pendingMulti:[],
+    typing:false, ready:false, toast:''
+  };
+
+  questions = [
+    {field:'name', q:'برای شروع، اسم و نام خانوادگی‌ات رو بنویس. (روی دادخواست درج می‌شه)', type:'text', ph:'مثلاً: امیر سودبخش'},
+    {field:'employer', q:'اسم کارفرما یا شرکتی که اونجا کار می‌کردی چیه؟', type:'text', ph:'مثلاً: شرکت پویا صنعت'},
+    {field:'years', q:'چند سال اونجا کار کردی؟', type:'chips', opts:[{v:1,l:'۱ سال'},{v:2,l:'۲ سال'},{v:3,l:'۳ سال'},{v:4,l:'۴ سال'},{v:5,l:'۵ سال'},{v:6,l:'بیش از ۵ سال'}]},
+    {field:'salary', q:'آخرین حقوق ماهانه‌ات حدوداً چقدر بود؟ (به تومان)', type:'number', ph:'مثلاً: ۱۲۰۰۰۰۰۰'},
+    {field:'claims', q:'چه مطالباتی داری که پرداخت نشده؟ هر چی هست انتخاب کن.', type:'multi', opts:[{v:'sanavat',l:'سنوات / پایان کار'},{v:'eidi',l:'عیدی و پاداش'},{v:'morakhasi',l:'مانده مرخصی'},{v:'ezafe',l:'اضافه‌کاری'},{v:'maoq',l:'حقوق معوق'}]},
+    {field:'unpaidMonths', q:'چند ماه از حقوقت پرداخت نشده؟', type:'chips', when:(d)=>(d.claims||[]).includes('maoq'), opts:[{v:1,l:'۱ ماه'},{v:2,l:'۲ ماه'},{v:3,l:'۳ ماه'},{v:4,l:'۴ ماه'},{v:6,l:'۶ ماه'},{v:8,l:'بیشتر'}]},
+    {field:'contract', q:'قراردادت کتبی بود یا شفاهی؟', type:'chips', opts:[{v:'کتبی',l:'کتبی بود'},{v:'شفاهی',l:'شفاهی بود'},{v:'بدون قرارداد',l:'قرارداد نداشتم'}]},
+    {field:'docs', q:'کدوم مدارک رو در دسترس داری؟ (پرونده‌ات رو قوی‌تر می‌کنه)', type:'multi', opts:[{v:'فیش حقوقی',l:'فیش حقوقی'},{v:'سابقهٔ بیمه',l:'سابقهٔ بیمه'},{v:'شاهد',l:'شاهد'},{v:'پیامک/قرارداد',l:'پیامک یا قرارداد'},{v:'ندارم',l:'فعلاً ندارم'}]}
+  ];
+
+  claimLabel = {sanavat:'سنوات و پایان کار', eidi:'عیدی و پاداش', morakhasi:'مانده مرخصی', ezafe:'اضافه‌کاری', maoq:'حقوق معوق'};
+
+  fa(n){ try{ return Number(n).toLocaleString('fa-IR'); }catch(e){ return n; } }
+  toNum(s){
+    if(typeof s==='number') return s;
+    if(s==null) return 0;
+    const map={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+    const x=String(s).replace(/[۰-۹]/g,c=>map[c]).replace(/[^0-9]/g,'');
+    return Number(x)||0;
+  }
+
+  start(issue){
+    const greet='سلام، خوش اومدی. من دستیار حقوقی خانهٔ کارگرم و کنارتم تا حقت رو بگیری. چند سؤال کوتاه می‌پرسم و بعد یک دادخواست رسمی برات آماده می‌کنم — رایگان و محرمانه.';
+    this.setState({
+      screen:'chat', issue, ready:false, step:0, pendingMulti:[],
+      data:{claims:[],docs:[]},
+      messages:[ {role:'a',text:greet}, {role:'a',text:this.questions[0].q} ]
+    }, this.scrollDown);
+  }
+
+  scrollDown(){
+    setTimeout(()=>{ const el=this.scrollRef.current; if(el) el.scrollTop=el.scrollHeight; }, 40);
+  }
+
+  nextIndex(from, data){
+    let i=from+1;
+    while(i<this.questions.length){
+      const w=this.questions[i].when;
+      if(!w || w(data)) return i;
+      i++;
+    }
+    return this.questions.length;
+  }
+
+  advance(data){
+    const ni=this.nextIndex(this.state.step, data);
+    if(ni<this.questions.length){
+      this.setState({typing:true}, this.scrollDown);
+      setTimeout(()=>{
+        this.setState(s=>({typing:false, step:ni, pendingMulti:[], messages:[...s.messages,{role:'a',text:this.questions[ni].q}]}), this.scrollDown);
+      }, 700);
+    } else {
+      this.finalize(data);
+    }
+  }
+
+  commit(display, value){
+    const q=this.questions[this.state.step];
+    const data={...this.state.data, [q.field]:value, [q.field+'_d']:display};
+    this.setState(s=>({data, messages:[...s.messages,{role:'u',text:display}]}), ()=>{ this.scrollDown(); this.advance(data); });
+  }
+
+  submitText(){
+    const q=this.questions[this.state.step]; if(!q) return;
+    const el=this.inputRef.current; if(!el) return;
+    const raw=el.value.trim(); if(!raw) return;
+    if(q.type==='number'){ const n=this.toNum(raw); if(!n) return; el.value=''; this.commit(this.fa(n)+' تومان', n); }
+    else { el.value=''; this.commit(raw, raw); }
+  }
+  onKey(e){ if(e.key==='Enter'){ e.preventDefault(); this.submitText(); } }
+
+  chooseChip(opt){ this.commit(opt.l, opt.v); }
+
+  toggleMulti(opt){
+    this.setState(s=>{
+      const has=s.pendingMulti.find(o=>o.v===opt.v);
+      return {pendingMulti: has? s.pendingMulti.filter(o=>o.v!==opt.v): [...s.pendingMulti,opt]};
+    });
+  }
+  submitMulti(){
+    const sel=this.state.pendingMulti; if(!sel.length) return;
+    this.commit(sel.map(o=>o.l).join('، '), sel.map(o=>o.v));
+  }
+
+  build(data){
+    const s=this.toNum(data.salary), y=Number(data.years)||0;
+    const um=Number(data.unpaidMonths)||0;
+    const daily=Math.round(s/30), hourly=Math.round(s/192);
+    const c=data.claims||[]; const items=[];
+    if(c.includes('sanavat')) items.push({t:'سنوات و مزایای پایان کار', sub:'مادهٔ ۲۴ — یک ماه آخرین مزد برای هر سال خدمت ('+this.fa(y)+' سال)', amt:Math.round(s*y)});
+    if(c.includes('eidi')) items.push({t:'عیدی و پاداش سال آخر', sub:'قانون عیدی مصوب ۱۳۷۰ — معادل دو ماه مزد', amt:Math.round(s*2)});
+    if(c.includes('morakhasi')) items.push({t:'مانده مرخصی استفاده‌نشده', sub:'مادهٔ ۶۴ — برآورد ۹ روز مزد', amt:Math.round(daily*9), est:true});
+    if(c.includes('ezafe')) items.push({t:'اضافه‌کاری پرداخت‌نشده', sub:'مادهٔ ۵۹ — برآورد ۸۰ ساعت با نرخ ۱۴۰٪', amt:Math.round(hourly*1.4*80), est:true});
+    if(c.includes('maoq')) items.push({t:'حقوق معوق', sub:'مادهٔ ۳۷ — '+this.fa(um)+' ماه حقوق پرداخت‌نشده', amt:Math.round(s*um)});
+    const total=items.reduce((a,b)=>a+b.amt,0);
+    return {items,total};
+  }
+
+  finalize(data){
+    this.setState({typing:true}, this.scrollDown);
+    setTimeout(()=>{
+      const {total}=this.build(data);
+      const msg='تموم شد. بر اساس اطلاعاتت، مجموع مطالبات قانونی تو حدود «'+this.fa(total)+' تومان» برآورد شد و یک دادخواست رسمی برات آماده کردم. می‌تونی ببینی، ویرایش کنی و دانلودش کنی.';
+      this.setState(s=>({typing:false, ready:true, messages:[...s.messages,{role:'a',text:msg}]}), this.scrollDown);
+    }, 1100);
+  }
+
+  fillDemo(){
+    const data={name:'امیر سودبخش', name_d:'امیر سودبخش', employer:'شرکت پویا صنعت', employer_d:'شرکت پویا صنعت',
+      years:4, years_d:'۴ سال', salary:12000000, salary_d:'۱۲٬۰۰۰٬۰۰۰ تومان',
+      claims:['sanavat','eidi','morakhasi','maoq'], claims_d:'سنوات، عیدی، مانده مرخصی، حقوق معوق',
+      unpaidMonths:3, unpaidMonths_d:'۳ ماه', contract:'کتبی', contract_d:'کتبی بود',
+      docs:['فیش حقوقی','سابقهٔ بیمه'], docs_d:'فیش حقوقی، سابقهٔ بیمه'};
+    const {total}=this.build(data);
+    this.setState(s=>({data, step:this.questions.length-1, typing:false, ready:true, pendingMulti:[],
+      messages:[...s.messages, {role:'u',text:'(تکمیل سریع با دادهٔ نمونه)'}, {role:'a',text:'تموم شد. مجموع مطالبات تو حدود «'+this.fa(total)+' تومان» برآورد شد و دادخواستت آماده‌ست.'}]
+    }), this.scrollDown);
+  }
+
+  toResult(){ this.setState({screen:'result'}); if(typeof window!=='undefined') window.scrollTo(0,0); }
+  back(){ this.setState(s=>({screen: s.screen==='result'?'chat':'home'})); }
+
+  showToast(t){ this.setState({toast:t}); clearTimeout(this._tt); this._tt=setTimeout(()=>this.setState({toast:''}),2400); }
+
+  renderVals(){
+    const st=this.state, d=st.data;
+    const q=this.questions[st.step]||null;
+    const active = !!q && !st.typing && !st.ready;
+
+    const msgViews=st.messages.map((m)=>{
+      const isA=m.role==='a';
+      return {
+        text:m.text, isAssistant:isA,
+        rowStyle:{display:'flex',gap:'10px',alignItems:'flex-end',justifyContent:isA?'flex-start':'flex-end',animation:'om-fade .28s ease'},
+        bubbleStyle:{maxWidth:'78%',padding:'12px 15px',fontSize:'15px',lineHeight:'1.9',
+          borderRadius:isA?'4px 16px 16px 16px':'16px 4px 16px 16px',
+          background:isA?'#ffffff':'#15784f',color:isA?'#23332b':'#ffffff',
+          border:isA?'1px solid #e2eae5':'1px solid #15784f',
+          boxShadow:'0 1px 2px rgba(20,60,40,.05)',whiteSpace:'pre-wrap'}
+      };
+    });
+
+    const chipViews=(active && q.type==='chips')? q.opts.map(o=>({label:o.l,onClick:()=>this.chooseChip(o)})) : [];
+    const multiViews=(active && q.type==='multi')? q.opts.map(o=>{
+      const sel=!!st.pendingMulti.find(p=>p.v===o.v);
+      return {label:o.l,onClick:()=>this.toggleMulti(o),
+        style:{padding:'10px 16px',borderRadius:'999px',cursor:'pointer',fontFamily:'inherit',fontSize:'14.5px',fontWeight:'600',transition:'all .15s',
+          border:sel?'1.5px solid #15784f':'1.5px solid #d6e0da',background:sel?'#15784f':'#fff',color:sel?'#fff':'#33433b'}};
+    }) : [];
+
+    const rows=[];
+    if(d.name) rows.push({k:'نام',v:d.name});
+    if(d.employer) rows.push({k:'کارفرما',v:d.employer});
+    if(d.years_d) rows.push({k:'سابقهٔ کار',v:d.years_d});
+    if(this.toNum(d.salary)) rows.push({k:'آخرین حقوق',v:this.fa(this.toNum(d.salary))+' تومان'});
+    if(d.claims&&d.claims.length) rows.push({k:'مطالبات',v:d.claims.map(c=>this.claimLabel[c]).filter(Boolean).join('، ')});
+    if(d.contract) rows.push({k:'قرارداد',v:d.contract});
+
+    let preview=null;
+    if(this.toNum(d.salary) && d.claims && d.claims.length) preview=this.build(d);
+    const previewItems = preview? preview.items.map(it=>({t:it.t,amtfa:this.fa(it.amt)+' تومان'})) : [];
+
+    const visibleTotal=this.questions.filter(x=>!x.when || x.when(d)).length;
+    const answered=st.messages.filter(m=>m.role==='u').length;
+    const pct=Math.min(100, Math.round((answered/visibleTotal)*100));
+
+    const built=this.build(d);
+    const c=d.claims||[]; const articles=[];
+    if(c.includes('sanavat')) articles.push('مادهٔ ۲۴ قانون کار — مزایای پایان کار و سنوات خدمت');
+    if(c.includes('eidi')) articles.push('قانون عیدی و پاداش کارگران، مصوب ۱۳۷۰');
+    if(c.includes('morakhasi')) articles.push('مادهٔ ۶۴ قانون کار — مرخصی استحقاقی سالانه');
+    if(c.includes('ezafe')) articles.push('مادهٔ ۵۹ قانون کار — فوق‌العادهٔ اضافه‌کاری');
+    if(c.includes('maoq')) articles.push('مادهٔ ۳۷ قانون کار — موعد پرداخت مزد');
+    articles.push('مادهٔ ۱۵۷ قانون کار — رسیدگی در هیأت تشخیص');
+    const docItems=built.items.map(it=>({t:it.t,sub:it.sub,amtfa:this.fa(it.amt)+' تومان'}));
+
+    const showEstimate = this.props.showEstimatePanel ?? true;
+
+    return {
+      isHome:st.screen==='home', isChat:st.screen==='chat', isResult:st.screen==='result', notHome:st.screen!=='home',
+      startMotalebat:()=>this.start('motalebat'), startBikari:()=>this.start('bikari'),
+      startTamin:()=>this.start('tamin'), startMoshavere:()=>this.start('moshavere'),
+      back:()=>this.back(),
+      msgViews, typing:st.typing, scrollRef:this.scrollRef, inputRef:this.inputRef,
+      isText:active&&(q.type==='text'||q.type==='number'), isChips:active&&q.type==='chips', isMulti:active&&q.type==='multi',
+      inputPh:q?q.ph:'', submitText:()=>this.submitText(), onKey:(e)=>this.onKey(e),
+      chipViews, multiViews, submitMulti:()=>this.submitMulti(),
+      ready:st.ready, toResult:()=>this.toResult(),
+      showQuickFill:(this.props.quickFill ?? false) && st.screen==='chat' && !st.ready,
+      fillDemo:()=>this.fillDemo(),
+      rows, hasRows:rows.length>0, noRows:rows.length===0,
+      showEstimate, hasPreview:!!preview, noPreview:!preview,
+      previewTotalFa:preview?this.fa(preview.total)+' تومان':'', previewItems,
+      pctFillStyle:{width:pct+'%',height:'100%',background:'#15784f',borderRadius:'999px',transition:'width .4s ease'},
+      answeredFa:this.fa(answered), totalFa:this.fa(visibleTotal),
+      docName:d.name||'—', docEmployer:d.employer||'—',
+      docYears:this.fa(Number(d.years)||0), docSalaryFa:this.fa(this.toNum(d.salary))+' تومان',
+      docContract:d.contract||'—', docTotalFa:this.fa(built.total)+' تومان',
+      docItems, articles, claimsList:(d.claims||[]).map(x=>this.claimLabel[x]).filter(Boolean).join('، ')||'حقوق و مزایای قانونی',
+      download:()=>this.showToast('فایل PDF دادخواست دانلود شد ✓'),
+      printDoc:()=>{ if(typeof window!=='undefined') window.print(); },
+      sendExpert:()=>this.showToast('دادخواست برای بررسی به کارشناس خانهٔ کارگر ارسال شد ✓'),
+      toEdit:()=>this.setState({screen:'chat'}),
+      toast:st.toast, hasToast:!!st.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
